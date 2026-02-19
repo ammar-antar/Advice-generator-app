@@ -1,0 +1,137 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --blue-200: hsl(193, 38%, 86%);
+    --green-300: hsl(150, 100%, 66%);
+    --blue-600: hsl(217, 19%, 38%);
+    --blue-900: hsl(217, 19%, 24%);
+    --blue-950: hsl(218, 23%, 16%);
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    background-color: var(--blue-950);
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-inline: auto;
+    padding: 1rem;
+}
+
+.card {
+    background-color: var(--blue-900);
+    border-radius: 16px;
+    padding: 48px 48px 64px;
+    max-width: 540px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+}
+
+.advice-number {
+    color: var(--green-300);
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.advice-text {
+    color: var(--blue-200);
+    font-size: 28px;
+    line-height: 1.4;
+    margin-bottom: 32px;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.divider hr {
+    flex: 1;
+    border: none;
+    border-top: 1px solid var(--blue-600);
+}
+
+.divider-icon {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.divider-icon img {
+    display: block;
+    max-width: 100%;
+    height: 16px;
+}
+
+.dice-btn {
+    position: absolute;
+    bottom: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--green-300);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    outline: none;
+}
+
+.dice-btn:hover {
+    box-shadow: 0 0 0 16px hsla(150, 100%, 66%, 0.2);
+}
+
+.dice-btn:active {
+    transform: translateX(-50%) scale(0.95);
+}
+
+.fade-in {
+    animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 375px) {
+    .card {
+        padding: 32px 24px 56px;
+    }
+
+    .advice-text {
+        font-size: 22px;
+    }
+}
